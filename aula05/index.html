@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos/estilo.css">
+    <script src="funcionalidades/funcoes.js" defer></script>
+    <script src="funcionalidades/funcoesReutilizaveis.js" defer></script>
+    <script src="funcionalidades/formulario.js" defer></script>
+    <script src="funcionalidades/tratamentoDoDinheiro.js" defer></script>
+    <title>Wulu Bank</title>
+</head>
+<body>
+
+    <div class="form">
+     <h1>App de Banco</h1>
+     <div id="appBanco">
+        <p>
+            <label for="numeroDoUsuario"></label>
+            <input type="number" name="" id="numeroDoUsuario" placeholder="Digite o seu Numero" maxlength="9" " required>
+        </p>
+
+        <p>
+            <label for="pinDoUsuario"></label>
+            <input type="password" name="" id="pinDoUsuario" placeholder="Digite o seu PIN" maxlength="4" max="4" required>
+        </p>
+        <p id="botoesEntrarELimpar">
+            <button id="BotaoEntrarNaConta" data-kv="kevinntomeno">
+                Entrar
+            </button>
+            <button type="reset" id="BotaoDeReset">
+                Limpar
+            </button>
+        </p>
+     </div>
+     
+     
+     <fieldset id="appBancoOpen">
+        <legend>Wulu Bank</legend>
+        <div id="acoesDoBanco">
+            <button id="fazerEntradaDeDinheiro_acoesDoBanco">
+                Fazer Entrada de Dinheiro
+            </button>
+
+            <button id="consultaDoDinheiro_acoesDoBanco">
+                Consultar Dinheiro
+            </button>
+
+            <button id="fazerSaidaDeDinheiro_acoesDoBanco">
+                Tirar Dinheiro
+            </button>
+            <button id="botaoDeSairDoApp">
+                Sair
+            </button>
+        </div>
+
+        <div id="fazerEntradaDeDinheiro" class="janelaAberta">
+            <div class="topo">
+                <h3>Depositar</h3>
+                <div id="botaoDeSair1">X</div>
+            </div>
+            <p>
+                <input type="number" name="" id="dinheiroAEntrar" placeholder="Digite a quantia em Dolar">
+
+            </p>
+            <p>
+                <button id="btDeposito">
+                    Fazer Deposito
+                </button>
+            </p>
+        </div>
+
+            
+        <div id="fazerSaidaDeDinheiro" class="janelaAberta">
+            <div class="topo">
+                <h3>Fazer Saque</h3>
+                <div id="botaoDeSair2">X</div>
+            </div>
+          <p>
+                <input type="number" name="" id="dinheiroASair" placeholder="Digite a quantia em Dolar">
+
+            </p>
+            <p>
+                <button id="btSaque">
+                    Retirar Dinheiro
+                </button>
+            </p>
+        </div>
+
+        <div id="consultaDoDinheiro" class="janelaAberta">
+            <div class="topo">
+                <h3>Consulta</h3>
+                <div id="botaoDeSair3">X</div>
+            </div>
+            <div id="dinheiroTotalNaConta">
+                0
+            </div>
+
+        </div>
+
+
+
+     </fieldset>
+    </div>
+    
+
+
+</body>
+</html>
