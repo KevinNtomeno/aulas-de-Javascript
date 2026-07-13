@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h2>Radar de Velocidade</h2>
+    <div>
+        <input type="text" placeholder="Sua velocidade Atual" name="" id="velocidade">km/h
+        <input type="button" value="Verificar" name="" id="btVerificar">
+    </div>
+    <div id="res">
+
+    </div>
+
+
+
+    <script>
+        let velocidade = document.querySelector("#velocidade")
+        Number(velocidade)
+        let btVerificar = document.querySelector("#btVerificar")
+        let resultado = document.querySelector("#res")
+
+        btVerificar.addEventListener("click", ()=>{
+            resultado.innerHTML = `<p>Sua velocidade atual: ${velocidade.value} Km/h</p>`
+
+            velocidade.value > 60 ?                 resultado.innerHTML += `<p>Voce ultrapasssou a velocidade permitida, foste <strong>Foste Multado!</stong></p>` : resultado.innerHTML += "<p>Continue assim! Boa sorte</p>"
+        })
+
+
+    </script>
+    
+</body>
+</html>

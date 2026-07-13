@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h2>Pais Atual</h2>
+        <input type="text" placeholder="Digite o seu pais atual" name="" id="pais">
+        <input type="button" value="Verificar" name="" id="btVerificar">
+    </div>
+    <div id="res">
+
+    </div>
+
+    <script>
+        let pais = document.querySelector("#pais")
+        let btVerificar = document.querySelector("#btVerificar")
+        let res = document.querySelector("#res")
+
+
+        btVerificar.addEventListener("click", ()=>{
+            pais.value == "Angola" || pais.value == "angola" ? res.innerHTML = "Voce sofre Assim como eu": res.innerHTML = "Vida muito boa ai no estrangeiro, nao venha para Angola!"
+        })
+    </script>
+</body>
+</html>

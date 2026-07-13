@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador De Idade</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .corpo{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(0, 68, 255);
+        }
+        input{
+            padding: 10px;
+        }
+        button{
+            margin: 15px;
+            font-size: 1.1em;
+        }
+        main{
+            border-radius: 10px;
+            background-color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 2px 2px rgba(0, 0, 0, 0.315);
+            margin-bottom: 20px;
+            margin-top: 20px;
+            height: fit-content;
+        }
+        .form{
+            margin: 20px;
+        }
+        img{
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="corpo">
+        <header>Verificador de Idade</header>
+
+        <main>
+            <div class="form">
+                <p><input type="text" placeholder="Ano de Nascimento" name="" id="dataDeNascimento"></p>
+                <p>
+                    Sexo: <input placeholder="Masculino" type="radio" name="sexo" id="mas" value="Masculino"> <label for="mas">Masculino</label>
+                     <input type="radio" name="sexo" id="fem" placeholder="Femenino"> <label for="fem">Femenino</label>
+                </p>
+                <p>
+                    <button onclick="verificarIdade()">Verificar</button>
+                </p>
+            </div>
+
+            <div class="areaResult">
+                <div id="resultadoDaIdade">RESULTADO</div>
+                <div>
+                    <img src="#" alt="Imagem" id="imagemASerTrocada">
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            @Por Kevin Ntomeno
+        </footer>
+    </div>
+
+
+    <script>
+        let dataDeNascimento = document.querySelector("#dataDeNascimento")
+        //let sexo = document.querySelector("")
+        let anoAtual = new Date().getFullYear()
+        console.log(anoAtual)
+
+
+        function verificarIdade(){
+            if(dataDeNascimento.value == "" || dataDeNascimento.value > anoAtual){
+                alert("Dados invalidos!")
+            }else{
+                let calIdade = anoAtual - Number(dataDeNascimento.value)
+                let sexoId = document.getElementsByName("sexo")
+                let res = document.querySelector("#resultadoDaIdade")
+
+
+                
+                if(sexoId[0].checked){
+                    let genero = "Homem"
+
+                    if(calIdade < 21){
+                        res.value = `Crianca mulher de ${calIdade}`
+                    }
+                    else if (calIdade < 50){
+
+                    }
+
+                    else if (calIdade >= 40){
+                        
+                    }
+                    else{
+
+                    }
+                }
+
+
+                else if(sexoId[1].checked){
+                    genero = "Mulher"
+                    if( calIdade <= 10){
+
+                    }
+                    else if (calIdade <= 39){
+
+                    }
+
+                    else if (calIdade >= 40){
+
+                    }
+                    else{
+
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
