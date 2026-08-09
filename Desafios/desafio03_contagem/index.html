@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vamos Contar</title>
+    <style>
+        *{
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .corpo{
+            width: 100%;
+            height: 100vh;
+            background-color: rgb(49, 49, 243);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        header{
+            color: white;
+        }
+        main{
+            background-color: white;
+            width: 500px;
+            height: fit-content;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 1px 1px rgba(0, 0, 0, 0.664);
+            padding: 10px;
+        }
+        main p {
+            margin: 10px;
+        }
+        button{
+            padding: 10px;
+            width: 100px;
+            color: white;
+            background-color: rgb(49, 49, 243);
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="corpo">
+        <header>
+            <h1>Vamos Contar</h1>
+        </header>
+        <main>
+            <p>
+                <label for="inicio">INICIO</label>
+                <input type="number" placeholder="Ex: 1, 2, 3, 4..." name="" id="inicio">
+            </p>
+            <p>
+                <label for="fim">FIM</label>
+                <input type="number" placeholder="Ex: 1, 2, 3, 4..." name="" id="fim">
+            </p>
+            <p>
+                <label for="passo">PASSO</label>
+                <input type="number" placeholder="Ex: 1, 2, 3, 4..." name="" id="passo">
+            </p>
+            <p>
+                <button onclick="contar()">Contar</button>
+            </p>
+            <p>Contando: </p>
+            <div id="resultado">
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+
+
+
+        function contar(){
+            
+            let inicio_id = document.querySelector("#inicio")
+            let fim_id = document.querySelector("#fim")
+            let passo_id = document.querySelector("#passo")
+            let resultado = document.querySelector("#resultado")
+
+            if(inicio_id.value =="" || fim_id.value =="" || passo_id.value == ""){
+                alert("DADOS INVALIDOS")
+            }
+            else{
+                let inicio = Number(inicio_id.value)
+                let fim = Number(fim_id.value) + 1
+                let passo = Number(passo_id.value)
+                console.log(`INICIO: ${inicio} \nFIM: ${fim}\nPASSO: ${passo}`)
+                resultado.innerHTML = ""
+                for(inicio; inicio < fim; inicio += passo){
+                    resultado.innerHTML += ` -> ${inicio}`
+                }
+                resultado.innerHTML += "--> (FIM!)"                
+            }
+
+
+
+
+        }
+
+    </script>
+</body>
+</html>
